@@ -31,9 +31,28 @@ async def create_todo(
 @router.get("", response_model=list[TodoRead])
 async def get_todos(
     user_id: int = Depends(get_current_user_id),
-    session: Session = Depends(get_session)
+    session: Session = Depends(get_session),
+    search: str = None,
+    priority: str = None,
+    completed: bool = None,
+    tag: str = None,
+    sort_by: str = "created_at",
+    sort_order: str = "desc",
+    skip: int = 0,
+    limit: int = 100
 ):
-    todos = TodoService.get_user_todos(session, user_id)
+    todos = TodoService.get_user_todos(
+        session,
+        user_id,
+        skip=skip,
+        limit=limit,
+        search=search,
+        priority=priority,
+        completed=completed,
+        tag=tag,
+        sort_by=sort_by,
+        sort_order=sort_order
+    )
     return todos
 
 

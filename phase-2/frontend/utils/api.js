@@ -38,12 +38,26 @@ export const authAPI = {
 
 // Todo API calls
 export const todoAPI = {
-  getAll: () => apiClient.get('/api/todos'),
+  getAll: (filters = {}) => {
+    const params = new URLSearchParams();
+    if (filters.search) params.append('search', filters.search);
+    if (filters.priority) params.append('priority', filters.priority);
+    if (filters.completed !== undefined) params.append('completed', filters.completed);
+    if (filters.tag) params.append('tag', filters.tag);
+    if (filters.sortBy) params.append('sort_by', filters.sortBy);
+    if (filters.sortOrder) params.append('sort_order', filters.sortOrder);
+
+    const query = params.toString();
+    return apiClient.get(`/api/todos${query ? '?' + query : ''}`);
+  },
   getById: (id) => apiClient.get(`/api/todos/${id}`),
-  create: (title, description = '') =>
+  create: (title, description = '', priority = 'medium', tags = [], dueDate = null) =>
     apiClient.post('/api/todos', {
       title,
       description,
+      priority,
+      tags,
+      due_date: dueDate,
       completed: false,
     }),
   update: (id, data) => apiClient.put(`/api/todos/${id}`, data),
