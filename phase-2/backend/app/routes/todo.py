@@ -4,13 +4,13 @@ from app.database import get_session
 from app.models.todo import TodoCreate, TodoUpdate, TodoRead
 from app.services.todo_service import TodoService
 from app.auth import decode_access_token
-from fastapi.security import HTTPBearer, HTTPAuthCredentials
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 router = APIRouter(prefix="/api/todos", tags=["todos"])
 security = HTTPBearer()
 
 
-def get_current_user_id(credentials: HTTPAuthCredentials = Depends(security)) -> int:
+def get_current_user_id(credentials: HTTPAuthorizationCredentials = Depends(security)) -> int:
     token = credentials.credentials
     payload = decode_access_token(token)
     if not payload or "sub" not in payload:

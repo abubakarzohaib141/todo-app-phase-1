@@ -29,8 +29,9 @@ export const authAPI = {
       full_name: fullName,
     }),
   login: (email, password) =>
-    apiClient.post('/api/auth/login', null, {
-      params: { email, password },
+    apiClient.post('/api/auth/login', {
+      email,
+      password,
     }),
   logout: () => apiClient.post('/api/auth/logout'),
 };

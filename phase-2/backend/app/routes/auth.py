@@ -11,10 +11,12 @@ from app.config import settings
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
-class LoginRequest:
-    def __init__(self, email: str, password: str):
-        self.email = email
-        self.password = password
+from pydantic import BaseModel
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
 
 
 @router.post("/register", response_model=UserRead)
@@ -28,8 +30,8 @@ async def register(user_data: UserCreate, session: Session = Depends(get_session
 
 
 @router.post("/login")
-async def login(email: str, password: str, session: Session = Depends(get_session)):
-    user = UserService.authenticate_user(session, email, password)
+async def login(request: LoginRequest, session: Session = Depends(get_session)):
+    user = UserService.authenticate_user(session, request.email, request.password)
     if not user:
         raise HTTPException(status_code=401, detail="Invalid credentials")
 
@@ -42,7 +44,7 @@ async def login(email: str, password: str, session: Session = Depends(get_sessio
     return {
         "access_token": access_token,
         "token_type": "bearer",
-        "user": {"id": user.id, "email": user.email, "full_name": user.full_name}
+        "user": {"id": user.id, "email": user.email}
     }
 
 

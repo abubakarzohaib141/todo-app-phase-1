@@ -1,7 +1,11 @@
 from sqlmodel import SQLModel, create_engine, Session
 from app.config import settings
 
-engine = create_engine(settings.database_url, echo=True)
+# SQLite specific configuration
+if "sqlite" in settings.database_url:
+    engine = create_engine(settings.database_url, echo=True, connect_args={"check_same_thread": False})
+else:
+    engine = create_engine(settings.database_url, echo=True)
 
 
 def create_db_and_tables():

@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     debug: bool = False
 
     # Database
-    database_url: str = "postgresql://user:password@localhost/tododb"
+    database_url: str = "sqlite:///./todos.db"
 
     # JWT
     secret_key: str = "your-secret-key-change-this"
@@ -19,6 +19,7 @@ class Settings(BaseSettings):
 
     class Config:
         env_file = ".env"
+        case_sensitive = False
 
 
 settings = Settings()
